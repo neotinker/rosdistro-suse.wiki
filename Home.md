@@ -1,7 +1,7 @@
 ## ROS on SUSE
 The goal of this project is to build a usable setup for running ROS on SUSE.
 
-To that end, we have setup several projects on [OBS (openSUSE Build Service)](https://build.opensuse.org/) to build several ROS distros and their dependencies. The rosdistro-suse github repository is intended to fill the gap between ROS and SUSE. It holds alternate source.list files and some simple "HOWTOs" and notes.
+To that end, we have setup several projects on [OBS (openSUSE Build Service)](https://build.opensuse.org/){:target="_blank"} to build several ROS distros and their dependencies. The rosdistro-suse github repository is intended to fill the gap between ROS and SUSE. It holds alternate source.list files and some simple "HOWTOs" and notes.
 
 You can point SLES/openSUSE at the repositories on OBS and install a base system but you won't be able to build any additional ROS packages needed without using the alternate source.list files that the rosdistro-suse project provides.
 
