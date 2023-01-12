@@ -1,8 +1,9 @@
-ROS on SUSE
+## ROS on SUSE
 The goal of this project is to build a usable setup for running ROS on SUSE.
-TO that end, we have setup several projects on [OBS (openSUSE Build Service)](https://build.opensuse.org/) to build several ROS distros and their dependencies. The rosdistro-suse github repository is intended to fill the gap between ROS and SUSE. It holds alternate source.list files and some simple "HOWTOs" and notes.
 
-You can point SLES/openSUSE at the repositories on OBS and install a base system but you won't be able to build any additional packages needed without using the alternate source.list files that the rosdistro-suse project provides.
+To that end, we have setup several projects on [OBS (openSUSE Build Service)](https://build.opensuse.org/) to build several ROS distros and their dependencies. The rosdistro-suse github repository is intended to fill the gap between ROS and SUSE. It holds alternate source.list files and some simple "HOWTOs" and notes.
+
+You can point SLES/openSUSE at the repositories on OBS and install a base system but you won't be able to build any additional ROS packages needed without using the alternate source.list files that the rosdistro-suse project provides.
 
 We are currently in the process of reorganizing and cleaning up our ROS projects on OBS. The older work which has some people using it is directly under the home:neotinker3:ROS project. We didn't want to cause any outages for the people using the older work so the newer work is being done in a subproject to that home:neotinker3:ROS:ROS1 and future work on ROS2 will be done under home:neotinker3:ROS:ROS2.
 
