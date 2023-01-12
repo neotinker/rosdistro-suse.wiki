@@ -5,16 +5,7 @@ To that end, we have setup several projects on [OBS (openSUSE Build Service)](ht
 
 You can point SLES/openSUSE at the repositories on OBS and install a base system but you won't be able to build any additional ROS packages needed without using the alternate source.list files that the rosdistro-suse project provides.
 
-We are currently in the process of reorganizing and cleaning up our ROS projects on OBS. The older work which has some people using it is directly under the home:neotinker3:ROS project. We didn't want to cause any outages for the people using the older work so the newer work is being done in a subproject to that home:neotinker3:ROS:ROS1 and future work on ROS2 will be done under home:neotinker3:ROS:ROS2.
-
-Older ROS repositories
-DONT USE THESE
-https://build.opensuse.org/project/show/home:neotinker3:ROS:ros-infrastructure
-https://build.opensuse.org/project/show/home:neotinker3:ROS:External_Dependencies
-
-Newer ROS Repositories
-
-
+We are currently in the process of reorganizing and cleaning up our ROS projects on OBS. The older work which has some people using it is directly under the [home:neotinker3:ROS](https://build.opensuse.org/project/show/home:neotinker3:ROS) project. We didn't want to cause any outages for the people using the older work so the newer work is being done in a subproject to that [home:neotinker3:ROS:ROS1](https://build.opensuse.org/project/show/home:neotinker3:ROS:ROS1) and future work on ROS2 will be done under [home:neotinker3:ROS:ROS2](https://build.opensuse.org/project/show/home:neotinker3:ROS:ROS2).
 
 ## RESOURCES
 ### ROS Infrastructure
