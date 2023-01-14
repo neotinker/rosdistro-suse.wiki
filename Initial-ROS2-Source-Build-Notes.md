@@ -110,3 +110,21 @@ Currently Need to resolve the following missing keys
 > ignition_math6_vendor: No definition of [ignition-math6] for OS [opensuse]
 
 > libcurl_vendor: No definition of [file] for OS [opensuse]
+
+Added keys for each of these missing definitions and reran "rosdep install" command. Got a few more missing keys.
+
+> ros2cli: No definition of [python3-argcomplete] for OS [opensuse]
+
+> iceoryx_hoofs: No definition of [acl] for OS [opensuse]
+
+> rviz_ogre_vendor: No definition of [libfreetype6-dev] for OS [opensuse]
+
+> rosidl_cli: No definition of [python3-argcomplete] for OS [opensuse]
+
+Added keys for each of these missing definitions and reran "rosdep install" command. Got another missing key.
+
+> rviz_ogre_vendor: No definition of [libfreetype6] for OS [opensuse]
+
+That was enough to get us installing dependencies. So now we can try building ROS2 packages.
+
+ROS2 uses colcon to build packages which I haven't added to my ROS Infrastructure project so I'm stuck until I add it.
