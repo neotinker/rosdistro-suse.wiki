@@ -47,7 +47,7 @@ We tried the "rosdep install" command and saw a bunch of missing packages. So in
 
 `$ rosdep install --from-paths src --ignore-src -y --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers"`
 
-Currently Need to resolve some missing keys
+Currently Need to resolve the following missing keys
 
 > rosidl_cli: No definition of [python3-importlib-metadata] for OS [opensuse]
 
