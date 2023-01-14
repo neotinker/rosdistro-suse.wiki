@@ -1,4 +1,4 @@
-These are notes not instructions. Use the accordingly.
+These are notes not instructions. Use them accordingly.
 
 ## Thoughts
 For my initial testing, I'm using my ROS 1 ros-infrastructure repo and the Noetic external dependencies repo.
