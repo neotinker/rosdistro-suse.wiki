@@ -131,6 +131,9 @@ ROS2 uses colcon to build packages so I built the "core" colcon packages for ope
 
 I added the repo and installed colcon.
 
+
+## Initial build
+
 I tried building with the basic colcon command but I was getting a lot of errors related to running the default gcc on opensuse 15.4 (gcc7)
 
 `$ colcon build --symlink-install`
