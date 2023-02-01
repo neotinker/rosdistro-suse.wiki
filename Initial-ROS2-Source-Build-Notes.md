@@ -154,7 +154,11 @@ These were all fixed by making colcon use a newer gcc. OpenSUSE provides multipl
 
 `$ colcon build --symlink-install`
 
-This works to build the "standard" packages provided in the https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos file. That file appears to be a manually massaged version of packages but ROS2 is supported by rosinstall_generator so I tried building the "Desktop" variant.
+This works to build the "standard" packages provided in the https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos file.
+
+## Desktop Install
+
+The ros2.repos file appears to be a [manually massaged version of packages](https://answers.ros.org/question/396456/how-are-the-repos-yaml-files-generated/) but ROS2 is supported by rosinstall_generator so I tried building the "Desktop" variant. rosinstall_generator supports downloading git like in the ros2.repos file but I went with the rosinstall format and tar because it is a faster download.
 
 `$ rosinstall_generator desktop --rosdistro humble --deps --tar > humble-desktop.rosinstall`
 
