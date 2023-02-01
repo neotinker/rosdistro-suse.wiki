@@ -177,4 +177,4 @@ And tried again but it then failed on missing GLEW libraries in pcl_conversions.
 
 `$ sudo zypper in glew-devel`
  
-And tried again. 
+And tried again. We were then able to complete the building of the 'Desktop' variant successfully.
