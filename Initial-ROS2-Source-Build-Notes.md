@@ -127,4 +127,54 @@ Added keys for each of these missing definitions and reran "rosdep install" comm
 
 That was enough to get us installing dependencies. So now we can try building ROS2 packages.
 
-ROS2 uses colcon to build packages which I haven't added to my ROS Infrastructure project so I'm stuck until I add it.
+ROS2 uses colcon to build packages so I built the "core" colcon packages for opensuse/SLES ( https://build.opensuse.org/project/show/home:neotinker3:tools:colcon )
+
+I added the repo and installed colcon.
+
+I tried building with the basic colcon command but I was getting a lot of errors related to running the default gcc on opensuse 15.4 (gcc7)
+
+`$ colcon build --symlink-install`
+
+Example Errors
+
+`cc1plus: all warnings being treated as errors`
+
+`/home/neotinker/ros2/src/ros2/rclcpp/rclcpp/include/rclcpp/client.hpp:821:12: error: could not convert ‘value’ from ‘std::variant`
+
+`/home/neotinker/ros2/src/ros2/rosbag2/rosbag2_storage_mcap/src/mcap_storage.cpp:42:10: fatal error: filesystem: No such file or directory`
+
+These were all fixed by making colcon use a newer gcc. OpenSUSE provides multiple version of gcc but uses gcc7 by default. I told it to use gcc12.
+
+`$ export CC=gcc-12`
+
+`$ export CXX=g++-12`
+
+`$ colcon build --symlink-install`
+
+This works to build the "standard" packages provided in the https://raw.githubusercontent.com/ros2/ros2/humble/ros2.repos file. That file appears to be a manually massaged version of packages but ROS2 is supported by rosinstall_generator so I tried building the "Desktop" variant.
+
+`$ rosinstall_generator desktop --rosdistro humble --deps --tar > humble-desktop.rosinstall`
+
+`$ vcs import --input humble-desktop.rosinstall src`
+
+`$ rosdep install --from-paths src --ignore-src -y  --rosdistro humble --skip-keys "cyclonedds fastcdr fastrtps rti-connext-dds-6.0.1"`
+
+`$ export CC=gcc-12`
+
+`$ export CXX=g++-12`
+
+`$ colcon build --symlink-install`
+
+This builds for the most part but I error'd out due to find_package failing to locate part of boost.
+
+`common is required but boost was not found`
+
+Apparently there are dependencies in pcl_conversions that aren't defined in the package.xml file and aren't being pulled in by rosdep. I installed the missing boost libraries...
+
+`$ sudo zypper in libboost_system1_66_0-devel libboost_filesystem1_66_0-devel libboost_date_time1_66_0-devel libboost_iostreams1_66_0-devel`
+
+And tried again but it then failed on missing GLEW libraries in pcl_conversions. I installed that package...
+
+`$ sudo zypper in glew-devel`
+ 
+And tried again. 
